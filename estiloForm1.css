@@ -1,0 +1,46 @@
+body{
+    text-align: center;
+    background-color: rgb(215, 242, 248);
+}
+fieldset{border: 1px solid black;}
+#filFuera{
+    width: 600px;
+    margin: 40px auto;
+    border-radius: 50px;
+    box-shadow: 7px 5px 5px rgba(0, 0, 0, 0.3);
+}
+input:hover{
+    background-color: rgb(215, 242, 248);
+}
+label{
+    font-weight: bold;
+}
+fieldset{
+    border-radius: 10px;
+}
+legend{
+    font-weight: bold;
+}
+table{
+    text-align: left;
+    width: 500px;
+    padding-left :50px;
+    padding-bottom: 20px;
+}
+#pwdCaj{
+    margin-bottom: 20px;
+}
+button{
+    border: none;
+    background-color: rgb(113, 154, 179);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    margin-right: 50px;
+    width: 100px;
+    height: 30px;
+    color: white;
+    cursor: pointer;
+}
+#regis{
+    margin-left: 40px;
+}
