@@ -1,4 +1,4 @@
-use registro_usuario;
+use usuario;
 INSERT INTO temas (nombreTema)VALUES
 ("Procesos de Desertización"),
 ("Cambios geopolíticos en el planeta"),

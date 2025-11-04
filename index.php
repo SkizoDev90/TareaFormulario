@@ -1,15 +1,12 @@
 <?php 
-    require_once 'añadirDatos.php';
-    require_once 'cargar.php'; 
-    require_once 'funcionesBd.php';
-
-    $genero = cargarGen();
-    $datosCargadosSelect = new Select();
-    $datosCargadosCheck = new Check();
-
-    $resultado=$datosCargadosSelect->cargarDatos();
-    $titulos=$datosCargadosCheck->cargarCheck();
-
+    require_once 'Servidor/conexion.php';
+    require_once 'Instalar/Instalacion.php';
+    require_once 'Instalar/cargar.php';
+    $cargar= new Cargar();
+    $añadir= new Instalacion();
+    if($añadir->añadirTablas()){
+        $añadir->añadirFilas();
+    };
 ?>
 <html>
     <head>
@@ -36,9 +33,7 @@
                     <label><u>Sexo</u> :</label><br/>
                     <div id="genero">
                         <?php 
-                            foreach($genero as $indice => $tipo){
-                                echo '<input type="radio" name="genero" value="'.$indice.'">'.$tipo.'<br>';
-                            }
+                            $cargar->cargarGenero();
                         ?>
                     </div>
                 </fieldset>
@@ -48,19 +43,14 @@
                     <label><u>Temas de interés</u></label><br><br>
                     <select name="temas">
                     <?php
-                        while($fila=$resultado->fetch_array()){
-                            echo '<option value="'.$fila['idTema'].'">'.$fila['nombreTema'].'</option>';
-                            echo $fila['nombreTema']; //No sale por pantalla pero en el f12
-                        };
+                        $cargar->cargarDatos();
                     ?>
                     </select></br>
                     <!--Check Titulos-->
                     <label><u>Estudios</u></label><br><br>
                     <div>
                         <?php 
-                            while($filaC=$titulos->fetch_array()){
-                                echo '<input type="checkbox" name="estudios[]" value="'.$filaC['idEstudio'].'">'.$filaC['nombreEstu'].'<br>';
-                            }
+                            $cargar->cargarCheck();
                         ?>
                     </div>
                 </fieldset>
